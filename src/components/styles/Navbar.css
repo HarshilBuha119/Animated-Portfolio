@@ -1,0 +1,173 @@
+/* ============================================================
+   TOP SCROLL PROGRESS
+   ============================================================ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 10001;
+  pointer-events: none;
+  background: transparent;
+}
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    var(--accent-deep),
+    var(--accent),
+    var(--accent-pink)
+  );
+  box-shadow: 0 0 14px 0 rgba(159, 108, 255, 0.85);
+  will-change: transform;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  display: flex;
+  max-width: var(--cMaxWidth);
+  width: var(--cWidth);
+  justify-content: space-between;
+  padding: 20px 0px;
+  margin-bottom: -100px;
+  box-sizing: border-box;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  z-index: 9999;
+}
+
+.header ul {
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  column-gap: 40px;
+  row-gap: 8px;
+  align-items: end;
+}
+.header ul li {
+  margin-left: 0px;
+  letter-spacing: 1px;
+  color: #ccc;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: color var(--dur) var(--ease-out);
+}
+
+/* underline that grows from the left on the section you are in */
+.header ul li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 1px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur) var(--ease-out);
+  box-shadow: 0 0 8px 0 rgba(194, 164, 255, 0.8);
+}
+.header ul li.nav-active::after {
+  transform: scaleX(1);
+}
+.header ul li.nav-active {
+  color: var(--accent);
+}
+
+.navbar-connect {
+  position: absolute;
+  display: none;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 15px;
+  letter-spacing: 1px;
+  font-weight: 500;
+  color: var(--text-dim);
+  transition: color var(--dur) var(--ease-out);
+}
+.navbar-connect:hover {
+  color: var(--accent);
+}
+
+.navbar-title {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* small rotating diamond next to the wordmark */
+.navbar-mark {
+  width: 9px;
+  height: 9px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  border-radius: 2px;
+  animation: markSpin 7s linear infinite;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px 0 rgba(159, 108, 255, 0.75);
+}
+@keyframes markSpin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media only screen and (min-width: 500px) {
+  .header {
+    padding: 20px 0px;
+  }
+  .header ul {
+    flex-direction: row;
+    align-items: center;
+    /* four links (ABOUT/WORK/STACK/CONTACT) + the wordmark have to fit a
+       500px viewport, so this band runs tighter than the desktop rhythm */
+    font-size: 12.5px;
+    column-gap: 20px;
+  }
+  .header ul li {
+    color: #eae5ec;
+  }
+  .navbar-title {
+    font-size: 16px;
+  }
+}
+@media only screen and (min-width: 900px) {
+  .navbar-connect {
+    display: block;
+  }
+  .header ul {
+    font-size: 14px;
+    column-gap: 36px;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .header {
+    padding: 35px 0px;
+  }
+  .header ul {
+    column-gap: 60px;
+    font-size: 15px;
+  }
+  .navbar-connect {
+    font-size: 16px;
+  }
+  .navbar-title {
+    font-size: 18px;
+  }
+}

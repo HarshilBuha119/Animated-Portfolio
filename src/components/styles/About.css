@@ -1,0 +1,171 @@
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  place-items: center;
+  position: relative;
+  opacity: 1;
+  height: auto;
+  width: var(--cWidth);
+  margin: auto;
+}
+.about-me {
+  padding: 50px 0px;
+  padding-bottom: 0;
+  width: 500px;
+  max-width: calc(100% - 15px);
+}
+.about-me h3 {
+  font-size: 25px;
+  text-transform: uppercase;
+  letter-spacing: 7px;
+  font-weight: 400;
+  color: var(--accentColor);
+  margin-bottom: 18px;
+}
+
+.about-me p {
+  font-size: 33px;
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   STAT ROW
+   Four counters that animate up the first time they enter view.
+   ============================================================ */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 38px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--line);
+}
+.about-stat {
+  position: relative;
+  padding: 22px 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+  transition: background var(--dur) var(--ease-out);
+  overflow: hidden;
+}
+.about-stat::before {
+  /* accent wash that sweeps in on hover */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 20% 0%,
+    rgba(127, 64, 255, 0.28),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+  pointer-events: none;
+}
+.about-stat:hover::before {
+  opacity: 1;
+}
+.about-stat-value {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-size: clamp(30px, 3vw, 46px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff 25%, var(--accent) 115%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.about-stat-value em {
+  font-style: normal;
+  font-size: 0.55em;
+  font-weight: 500;
+}
+.about-stat-label {
+  margin-top: 9px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  position: relative;
+}
+
+@media only screen and (max-width: 600px) {
+  .about-stat {
+    padding: 16px 13px;
+  }
+  .about-stat-label {
+    font-size: 10px;
+    letter-spacing: 1.1px;
+  }
+  .about-me p {
+    font-size: 26px;
+    line-height: 30px;
+  }
+  .about-me h3 {
+    font-size: 20px;
+    letter-spacing: 5px;
+  }
+}
+
+@media only screen and (min-width: 600px) {
+  .about-section {
+    justify-content: center;
+  }
+}
+@media only screen and (min-width: 768px) {
+  .about-me {
+    width: 500px;
+    max-width: calc(100% - 70px);
+    transform: translateY(0%);
+  }
+  .about-section {
+    opacity: 1;
+  }
+}
+@media only screen and (min-width: 1025px) {
+  .about-section {
+    width: var(--cWidth);
+    justify-content: right;
+    max-width: 1920px;
+    height: var(--vh);
+    padding: 0px;
+    opacity: 1;
+  }
+  .about-me {
+    padding: 0px;
+    width: 50%;
+  }
+  .about-me p {
+    font-size: 1.55vw;
+    line-height: 1.95vw;
+  }
+  .about-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 3vh;
+  }
+  .about-stat {
+    padding: 1.6vh 1.1vw;
+  }
+  .about-stat-value {
+    font-size: 2.1vw;
+  }
+}
+@media only screen and (min-width: 1950px) {
+  .about-me p {
+    font-size: 2.1rem;
+    line-height: 2.5rem;
+  }
+  .about-stat-value {
+    font-size: 2.6rem;
+  }
+}

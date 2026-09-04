@@ -1,0 +1,473 @@
+.work-section {
+  transition: 0s;
+  height: var(--vh);
+  box-sizing: border-box;
+  will-change: transform;
+  background-color: var(--backgroundColor);
+  position: relative;
+}
+
+.work-container {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  align-content: stretch;
+}
+
+/* ---- header ---- */
+.work-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.work-section h2 {
+  margin-top: 74px;
+  font-size: 62px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  margin-bottom: 0;
+}
+.work-section h2 > span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--accentColor);
+}
+.work-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 0;
+}
+.work-hint-arrow {
+  display: inline-block;
+  color: var(--accent);
+  animation: workHintNudge 1.8s var(--ease-in-out) infinite;
+}
+@keyframes workHintNudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+/* ---- the rail ---- */
+.work-flex {
+  width: 100%;
+  display: flex;
+  height: 100%;
+  /* no negative margin: it used to slice the first card in half at the left
+     edge of the pinned viewport */
+  padding-right: 120px;
+  position: relative;
+}
+.work-box {
+  padding: 60px 80px;
+  display: flex;
+  width: 600px;
+  box-sizing: border-box;
+  border-right: 1px solid #262130;
+  flex-shrink: 0;
+}
+.work-flex::before,
+.work-flex::after {
+  content: "";
+  width: calc(50000vw);
+  height: 1px;
+  background-color: #262130;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+.work-flex::after {
+  top: 100%;
+}
+
+/* ---- card ---- */
+.work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 26px 24px 62px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--r-lg);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+.work-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-lg);
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(127, 64, 255, 0.16),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+  pointer-events: none;
+}
+.work-card:hover {
+  background: rgba(255, 255, 255, 0.022);
+  border-color: var(--line);
+  transform: translateY(-6px);
+}
+.work-card:hover::before {
+  opacity: 1;
+}
+.work-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.work-flex .work-box:nth-child(even) .work-card {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+/* ---- card text ---- */
+.work-title {
+  justify-content: space-between;
+  display: flex;
+  width: 100%;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.work-title > div {
+  text-align: right;
+  min-width: 0;
+}
+.work-title h3 {
+  font-size: 46px;
+  line-height: 46px;
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+  letter-spacing: -2px;
+  transition: color var(--dur) var(--ease-out);
+  flex-shrink: 0;
+}
+.work-card:hover .work-title h3 {
+  color: var(--accent);
+}
+
+.work-category {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  opacity: 0.75;
+}
+
+.work-info {
+  flex: 0 0 auto;
+}
+
+.work-info h4 {
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.3px;
+  line-height: 24px;
+}
+.work-info p {
+  font-weight: 300;
+  color: var(--text-dim);
+  margin: 0;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.work-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.work-stack-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.4px;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-dim);
+  white-space: nowrap;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.work-card:hover .work-stack-chip {
+  border-color: rgba(194, 164, 255, 0.28);
+  color: var(--text);
+}
+.work-stack-more {
+  color: var(--accent);
+}
+
+/* ---- image ---- */
+/* The image is the flexible track: it absorbs whatever vertical space the
+   text leaves, so the card always fits its pinned 100vh column. */
+.work-image {
+  display: flex;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  justify-content: center;
+  align-items: center;
+}
+.work-image-in {
+  position: relative;
+  display: flex;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  line-height: 0;
+}
+.work-image-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: var(--r-md);
+  box-shadow: inset 0 0 0 1px var(--line);
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.16),
+    transparent 32%
+  );
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+}
+.work-card:hover .work-image-glow {
+  opacity: 1;
+}
+.work-image img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--r-md);
+  transition: transform var(--dur-slow) var(--ease-out),
+    filter var(--dur-slow) var(--ease-out);
+  filter: saturate(0.85) brightness(0.9);
+}
+.work-card:hover .work-image img {
+  transform: scale(1.045);
+  filter: saturate(1.05) brightness(1);
+}
+/* fallback tile for a project with no artwork yet */
+.work-image-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: radial-gradient(
+      circle at 30% 20%,
+      rgba(127, 64, 255, 0.3),
+      transparent 62%
+    ),
+    linear-gradient(160deg, var(--bg-elev-2), var(--bg));
+  line-height: 1;
+}
+.work-image-empty-mark {
+  font-size: 54px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  background: linear-gradient(180deg, #fff 20%, var(--accent) 120%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.work-image-empty-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.work-image video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-color: #000;
+  object-fit: cover;
+  border-radius: var(--r-md);
+}
+
+/* ---- CTA ---- */
+.work-cta {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  transition: color var(--dur) var(--ease-out), gap var(--dur) var(--ease-out);
+}
+.work-card:hover .work-cta {
+  color: var(--accent-hi);
+  gap: 13px;
+}
+.work-cta-arrow {
+  transition: transform var(--dur) var(--ease-out);
+}
+.work-card:hover .work-cta-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media only screen and (max-height: 900px) {
+  .work-box {
+    padding-top: 34px;
+    padding-bottom: 34px;
+  }
+  .work-section h2 {
+    font-size: 58px;
+    margin-top: 66px;
+  }
+  .work-card {
+    gap: 22px;
+  }
+}
+@media only screen and (max-width: 1600px) {
+  .work-title h3 {
+    font-size: 38px;
+  }
+  .work-box {
+    width: 500px;
+    padding: 50px 40px;
+  }
+  .work-flex {
+    padding-right: 75px;
+  }
+  .work-section h2 {
+    font-size: 54px;
+  }
+}
+@media only screen and (max-width: 1400px) {
+  .work-box {
+    width: 400px;
+    padding: 40px 24px;
+  }
+  .work-flex {
+    padding-right: 45px;
+  }
+  .work-card {
+    padding: 20px 18px 56px;
+  }
+  .work-cta {
+    left: 18px;
+    bottom: 20px;
+  }
+  .work-info h4 {
+    font-size: 19px;
+  }
+  .work-hint {
+    display: none;
+  }
+}
+@media only screen and (max-height: 650px) {
+  .work-section h2 {
+    font-size: 40px;
+    margin-top: 46px;
+  }
+  .work-card {
+    gap: 16px;
+  }
+}
+@media only screen and (max-width: 1025px) {
+  .work-container {
+    align-content: normal;
+  }
+  .work-flex {
+    height: auto;
+  }
+  .work-box {
+    width: 330px;
+    padding: 30px 16px;
+  }
+  .work-section h2 {
+    font-size: 42px;
+    margin-top: 60px;
+  }
+  .work-card {
+    padding: 16px 14px 48px;
+    gap: 16px;
+  }
+  .work-title h3 {
+    font-size: 30px;
+    line-height: 30px;
+  }
+  .work-title {
+    margin-bottom: 14px;
+    gap: 12px;
+  }
+  .work-info h4 {
+    font-size: 17px;
+    line-height: 21px;
+  }
+  .work-info p {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .work-stack-chip {
+    font-size: 9.5px;
+    padding: 3px 7px;
+  }
+  .work-cta {
+    left: 14px;
+    bottom: 16px;
+    font-size: 10px;
+  }
+}

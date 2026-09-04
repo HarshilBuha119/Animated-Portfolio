@@ -1,0 +1,584 @@
+.landing-section {
+  width: 100%;
+  max-width: var(--cMaxWidth);
+  margin: auto;
+  position: relative;
+  height: var(--vh);
+  /*
+   * NO `overflow: hidden` here — it was added with the aurora and it clipped
+   * the character on mobile.
+   *
+   * On mobile the character is rendered INSIDE this section (MainContainer
+   * only hoists it out on desktop) as position:absolute with `height: 80vh;
+   * bottom: 50px`. The section is `var(--vh)` = 100svh — the SMALL viewport,
+   * which excludes the browser chrome. 80vh + 50px can therefore be taller
+   * than the section, and the overflow is the character's head. Without a
+   * clip it simply overhangs, which is how this always worked.
+   *
+   * Nothing here needs the clip: .landing-aurora has its own `overflow:
+   * hidden` plus a fade mask, and .landing-grid is inset:0.
+   */
+}
+.landing-container {
+  width: var(--cWidth);
+  margin: auto;
+  height: 100%;
+  position: relative;
+  max-width: var(--cMaxWidth);
+}
+
+/* ============================================================
+   AMBIENT BACKDROP
+   Three slow-drifting blurred blobs + a masked dot grid. Pure CSS
+   so it costs one composited layer each and never touches layout.
+   ============================================================ */
+.landing-aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  /* Without this the glow is clipped square by the section box and leaves a
+     bright rectangle sitting against the next section. Fading it out before
+     the edges keeps the hero lit but the seam invisible. */
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 88%);
+  mask-image: linear-gradient(180deg, #000 45%, transparent 88%);
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.aurora-a {
+  width: 46vw;
+  height: 46vw;
+  background: radial-gradient(circle, var(--accent-deep), transparent 68%);
+  top: -14vw;
+  left: -10vw;
+  animation: auroraDrift 22s var(--ease-in-out) infinite;
+}
+.aurora-b {
+  width: 38vw;
+  height: 38vw;
+  background: radial-gradient(circle, var(--accent-pink), transparent 68%);
+  bottom: -16vw;
+  right: -8vw;
+  opacity: 0.34;
+  animation: auroraDrift 28s var(--ease-in-out) infinite reverse;
+}
+.aurora-c {
+  width: 30vw;
+  height: 30vw;
+  background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
+  top: 40%;
+  left: 46%;
+  opacity: 0.14;
+  animation: auroraDrift 34s var(--ease-in-out) infinite;
+}
+@keyframes auroraDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.14);
+  }
+  66% {
+    transform: translate3d(-4vw, -5vh, 0) scale(0.92);
+  }
+}
+
+.landing-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.13) 1px,
+    transparent 0
+  );
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 45%,
+    #000 10%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 45%,
+    #000 10%,
+    transparent 78%
+  );
+  opacity: 0.6;
+}
+
+/* ============================================================
+   AVAILABILITY BADGE
+   ============================================================ */
+.landing-badge {
+  position: absolute;
+  top: 74px;
+  left: 0;
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px 7px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--glass-hi), var(--glass));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  opacity: 0;
+  white-space: nowrap;
+}
+.landing-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #46e5a0;
+  box-shadow: 0 0 0 0 rgba(70, 229, 160, 0.7);
+  animation: badgePulse 2.4s ease-out infinite;
+  flex-shrink: 0;
+}
+@keyframes badgePulse {
+  70% {
+    box-shadow: 0 0 0 8px rgba(70, 229, 160, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(70, 229, 160, 0);
+  }
+}
+
+/* ============================================================
+   FOOT META + SCROLL CUE
+   ============================================================ */
+.landing-meta {
+  position: absolute;
+  bottom: 34px;
+  left: 0;
+  z-index: 14;
+  display: none;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  color: var(--text-dim);
+  opacity: 0;
+}
+.landing-meta-item em {
+  font-style: normal;
+  color: var(--text-faint);
+  margin-right: 7px;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 2px;
+}
+.landing-meta-sep {
+  width: 34px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.landing-scroll {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 14;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+}
+.landing-scroll-track {
+  width: 22px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+  box-sizing: border-box;
+  transition: border-color var(--dur) var(--ease-out);
+}
+.landing-scroll:hover .landing-scroll-track {
+  border-color: var(--accent);
+}
+.landing-scroll-thumb {
+  width: 3px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  animation: scrollThumb 1.8s var(--ease-in-out) infinite;
+}
+@keyframes scrollThumb {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+}
+.landing-scroll-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ============================================================
+   NAV FADE
+   Two hard-edged corner blobs used to live here. They were clipped square
+   by .landing-section's overflow, so the hero's glow ended in a visible
+   rectangle where it met the next section. The masked .landing-aurora
+   above is the only ambient light now.
+   ============================================================ */
+.nav-fade {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  /* taller + a lower colour stop: the band behind the navbar is now fully
+     opaque, so content scrolling past is hidden rather than half-visible */
+  height: 165px;
+  background-image: linear-gradient(
+    0deg,
+    transparent,
+    var(--backgroundColor) 62%
+  );
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  left: 0;
+}
+/* ============================================================
+   CHARACTER (3D canvas host) — structural, do not restyle
+   ============================================================ */
+.landing-video,
+.landing-image {
+  position: absolute;
+  bottom: 0;
+  height: 95%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.landing-image img {
+  height: 100%;
+  z-index: 2;
+  position: relative;
+}
+.character-rim {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  z-index: 1;
+  background-color: #f59bf8;
+  box-shadow: inset 66px 35px 85px 0px rgba(85, 0, 255, 0.65);
+  filter: blur(50px);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 100%) scale(1.4);
+  opacity: 0;
+}
+.character-model {
+  height: 80%;
+  height: 80vh;
+  position: absolute;
+  max-width: 1920px;
+  max-height: 1080px;
+  transform: translateX(-50%);
+  width: 100%;
+  left: 50%;
+  z-index: 0;
+  bottom: 50px;
+  pointer-events: inherit;
+}
+.character-model::after {
+  content: "";
+  width: 100vw;
+  height: 250px;
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--backgroundColor) 70%
+  );
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  position: absolute;
+}
+.character-model::before {
+  content: "";
+  width: 100vw;
+  height: 700px;
+  background-color: var(--backgroundColor);
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  position: absolute;
+}
+.character-loaded .character-rim {
+  animation: backlight 3s forwards;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+.character-model canvas {
+  position: relative;
+  pointer-events: none;
+  z-index: 2;
+}
+.character-hover {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+/* ============================================================
+   HEADLINE TYPE
+   ============================================================ */
+.landing-intro {
+  position: absolute;
+  z-index: 9;
+  /* pixel floor clears .landing-badge (74px + ~30px tall) on short screens;
+     still scales up on tall ones. A bare 12% collided with the badge. */
+  top: clamp(122px, 12%, 190px);
+  left: 0;
+}
+.landing-intro h2 {
+  margin: 0;
+  color: var(--accentColor);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.landing-intro h1 {
+  margin: 0;
+  letter-spacing: -1px;
+  font-size: 28px;
+  line-height: 28px;
+  font-weight: 600;
+  font-family: "Geist", sans-serif;
+}
+.landing-intro h1 span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  background: linear-gradient(
+    180deg,
+    #fff 20%,
+    var(--accent) 70%,
+    var(--accent-deep) 130%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.landing-info {
+  position: absolute;
+  right: 50%;
+  transform: translateX(50%);
+  bottom: 40px;
+  top: inherit;
+  z-index: 9;
+}
+.landing-info h3 {
+  font-size: 22px;
+  letter-spacing: 2px;
+  font-weight: 300;
+  color: var(--accentColor);
+  margin: 0;
+}
+.landing-info h2 {
+  margin: 0;
+  margin-top: -20px;
+  margin-left: 20px;
+  font-family: "Geist", sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 40px;
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+.landing-h2-info-1 {
+  position: absolute;
+  top: 0;
+}
+h2.landing-info-h2 {
+  color: #c481ff;
+  font-size: 42px;
+  width: 100%;
+  margin: 0;
+  font-family: "Geist", sans-serif;
+  font-weight: 600;
+  position: relative;
+  margin-left: -5px;
+}
+.landing-h2-2 {
+  position: absolute;
+  top: 0;
+}
+/* NOTE: the old ::after here painted a solid --backgroundColor gradient over
+   the looping headline to mask it. Over the aurora backdrop that read as a
+   hard black box, and `.split-h2 { overflow: hidden }` already clips each
+   line, so the mask is gone. */
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media screen and (min-width: 500px) {
+  .character-model {
+    z-index: 0;
+  }
+  .landing-info h3 {
+    font-size: 18px;
+  }
+  .landing-intro h2 {
+    font-size: 18px;
+  }
+  .landing-intro h1 {
+    font-size: 30px;
+    line-height: 30px;
+  }
+  .landing-info h2 {
+    font-size: 35px;
+    line-height: 40px;
+  }
+  h2.landing-info-h2 {
+    font-size: 38px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .character-model {
+    height: 80vh;
+  }
+  .landing-intro h2 {
+    font-size: 25px;
+  }
+  .landing-intro h1 {
+    font-size: 40px;
+    line-height: 35px;
+  }
+  .landing-info h3 {
+    font-size: 25px;
+  }
+  .landing-info h2 {
+    font-size: 45px;
+    line-height: 42px;
+  }
+  h2.landing-info-h2 {
+    font-size: 55px;
+  }
+}
+@media screen and (min-width: 1025px) {
+  /* clear the fixed social icon rail that sits at the container's left edge */
+  .landing-meta {
+    left: 92px;
+  }
+  .character-model {
+    height: 100vh;
+    bottom: 0;
+    z-index: 11;
+    position: fixed;
+  }
+  .character-model::after,
+  .character-model::before {
+    display: none;
+  }
+  .landing-intro {
+    top: 50%;
+    left: auto;
+    right: 66%;
+    transform: translate(0%, -50%);
+  }
+
+  .landing-info {
+    bottom: auto;
+    top: 51%;
+    z-index: inherit;
+    text-align: left;
+    transform: translate(0%, -50%);
+    right: auto;
+    left: 66%;
+  }
+  .landing-meta {
+    display: flex;
+  }
+  .landing-scroll {
+    display: flex;
+  }
+  .landing-badge {
+    top: 108px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .landing-intro {
+    top: 50%;
+    left: auto;
+    right: 70%;
+    transform: translate(0%, -50%);
+  }
+
+  .landing-info {
+    bottom: auto;
+    top: 51%;
+    z-index: inherit;
+    text-align: left;
+    transform: translate(0%, -50%);
+    right: auto;
+    left: 70%;
+  }
+}
+@media screen and (min-width: 1600px) {
+  .landing-intro h2 {
+    font-size: 35px;
+  }
+  .landing-intro h1 {
+    font-size: 60px;
+    line-height: 55px;
+  }
+  .landing-info h3 {
+    font-size: 35px;
+  }
+  .landing-info h2 {
+    font-size: 65px;
+    line-height: 62px;
+  }
+  h2.landing-info-h2 {
+    font-size: 75px;
+  }
+}

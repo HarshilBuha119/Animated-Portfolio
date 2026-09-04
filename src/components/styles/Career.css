@@ -1,0 +1,399 @@
+.career-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  place-items: center;
+  justify-content: center;
+  position: relative;
+  opacity: 1;
+  height: auto;
+  margin: auto;
+  margin-bottom: 120px;
+  padding: 90px 0px;
+}
+
+.career-section h2 {
+  font-size: 70px;
+  line-height: 70px;
+  font-weight: 400;
+  text-align: center;
+  background: linear-gradient(0deg, #7f40ff, #ffffff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-top: 0;
+  margin-bottom: 70px;
+  letter-spacing: -1.5px;
+}
+.career-section h2 > span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.career-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0px auto;
+}
+
+.career-info-box {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 50px;
+}
+
+.career-info-in {
+  display: flex;
+  width: 40%;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.career-info h3 {
+  font-size: 44px;
+  margin: 0;
+  font-weight: 500;
+  line-height: 45px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+  transition: color var(--dur) var(--ease-out);
+}
+.career-info-box:hover h3 {
+  color: var(--accent);
+}
+
+.career-info h4 {
+  font-size: 31px;
+  line-height: 32px;
+  letter-spacing: -0.4px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.career-info h5 {
+  font-weight: 400;
+  letter-spacing: 0.7px;
+  font-size: 19px;
+  text-transform: capitalize;
+  margin: 8px 0px;
+  color: var(--accentColor);
+}
+
+/* ---- meta tags under the role ---- */
+.career-tagrow {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.career-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--text-dim);
+}
+.career-tag-loc {
+  color: var(--text-faint);
+}
+
+/* ---- right column: impact + bullets ---- */
+.career-detail {
+  width: 40%;
+}
+.career-impact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #7ef0c0;
+  border: 1px solid rgba(126, 240, 192, 0.28);
+  background: rgba(126, 240, 192, 0.08);
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  margin-bottom: 16px;
+}
+.career-impact-glyph {
+  font-size: 8px;
+  transform: translateY(-1px);
+}
+
+.career-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.career-points li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 22px;
+  color: var(--text-dim);
+  transition: color var(--dur) var(--ease-out);
+}
+.career-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 7px;
+  height: 1px;
+  background: var(--accent);
+  transition: width var(--dur) var(--ease-out);
+}
+.career-info-box:hover .career-points li {
+  color: var(--text);
+}
+.career-info-box:hover .career-points li::before {
+  width: 12px;
+}
+
+/* ---- the glowing spine ---- */
+.career-timeline {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 100%;
+  background-image: linear-gradient(
+    to top,
+    #aa42ff 20%,
+    var(--accentColor) 50%,
+    transparent 95%
+  );
+  max-height: 0%;
+}
+.career-dot {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  background-color: #aa42ff;
+  width: 10px;
+  height: 10px;
+  border-radius: 50px;
+  box-shadow: 0px 0px 5px 2px #d29bff, 0px 0px 15px 8px #d097ff,
+    0px 0px 110px 20px #f2c0ff;
+  animation: timeline 0.8s linear infinite forwards;
+}
+
+@keyframes timeline {
+  10%,
+  20%,
+  50%,
+  70%,
+  90% {
+    box-shadow: 0px 0px 5px 2px #d29bff;
+  }
+  10%,
+  30%,
+  0%,
+  100%,
+  64%,
+  80% {
+    box-shadow: 0px 0px 5px 2px #d29bff, 0px 0px 15px 5px #d097ff,
+      0px 0px 110px 20px #f2c0ff;
+  }
+}
+
+/* ============================================================
+   EDUCATION + CERTIFICATIONS
+   ============================================================ */
+.career-extra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 40px;
+  width: 100%;
+}
+.career-extra-box {
+  padding: 30px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+.career-extra-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 100% 0%,
+    rgba(127, 64, 255, 0.2),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+  pointer-events: none;
+}
+.career-extra-box:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-4px);
+}
+.career-extra-box:hover::after {
+  opacity: 1;
+}
+.career-extra-box h4 {
+  font-size: 21px;
+  line-height: 27px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+.career-extra-box h5 {
+  font-size: 15px;
+  font-weight: 400;
+  margin: 9px 0 0;
+  color: var(--accent);
+}
+.career-period {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  color: var(--text-faint);
+}
+
+.career-certs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.career-certs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 20px;
+  color: var(--text-dim);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.career-certs li:hover {
+  color: var(--text);
+}
+.career-cert-mark {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  margin-top: 8px;
+  box-shadow: 0 0 8px 1px rgba(194, 164, 255, 0.7);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media only screen and (max-width: 1400px) {
+  .career-info h4 {
+    font-size: 22px;
+    line-height: 24px;
+    width: 180px;
+  }
+  .career-info h5 {
+    font-size: 17px;
+  }
+  .career-info h3 {
+    font-size: 36px;
+  }
+  .career-points li {
+    font-size: 13.5px;
+    line-height: 20px;
+  }
+  .career-info-in {
+    width: 45%;
+    gap: 20px;
+  }
+  .career-detail {
+    width: 45%;
+  }
+}
+@media only screen and (max-width: 1025px) {
+  .career-section {
+    padding: 70px 0px;
+    /* the -200px margin-top that used to be here pulled this section up
+       over the ticker band and hid it. The ticker did not exist when that
+       rule was written. */
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+@media only screen and (max-width: 900px) {
+  .career-info-box {
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 70px;
+  }
+  .career-info-in,
+  .career-detail {
+    width: 100%;
+    padding-left: 10%;
+    box-sizing: border-box;
+  }
+  .career-timeline {
+    left: 0%;
+  }
+  .career-container {
+    width: calc(100% - 25px);
+  }
+  .career-extra {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .career-extra-box {
+    padding: 24px 24px;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .career-info {
+    margin: 0;
+  }
+  .career-section h2 {
+    width: 100%;
+    font-size: 45px;
+    line-height: 45px;
+    margin-top: 0px;
+  }
+  .career-info-in {
+    gap: 0px;
+    flex-direction: column;
+  }
+  .career-info h3 {
+    font-size: 28px;
+    margin-top: 12px;
+  }
+  .career-info h4 {
+    width: auto;
+  }
+  .career-info-in,
+  .career-detail {
+    padding-left: 5%;
+  }
+  .career-section {
+    padding-top: 90px;
+    margin-top: -70px;
+    align-items: start;
+    place-items: inherit;
+    justify-content: left;
+  }
+}
