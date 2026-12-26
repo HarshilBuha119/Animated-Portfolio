@@ -2,89 +2,129 @@ import { useEffect, useRef } from "react";
 import "./styles/Cursor.css";
 
 /**
- * Custom cursor.
+ * A ring and a dot that glide after the pointer, plus a "VIEW" disc over
+ * anything marked data-cursor="view".
  *
- * - No GSAP: one RAF loop lerps the position and writes a transform directly,
- *   which stays on the compositor instead of queuing 60 tweens a second.
- * - Hover states are resolved by delegation on `document` via [data-cursor],
- *   so new elements pick them up with no extra listeners.
- *
- * States: `disable` (hide), `icons` (snap to the element's box),
- * `view` (grow into a labelled disc for project cards).
+ * The native pointer stays visible, so aiming and clicking never feel delayed.
+ * One requestAnimationFrame loop writes transforms, eases by elapsed time (same
+ * glide at 60Hz, 144Hz or across a dropped frame) and sleeps once it catches up.
  */
+
+/**
+ * Easing time constants in ms: larger trails further behind. Each shape is
+ * smoothed twice, so it eases into a move as well as out of it, and takes about
+ * 0.6-0.7s to catch up. The dot trails the ring slightly.
+ */
+const RING_LAG = 155;
+const DOT_LAG = 175;
+
+/** Where a shape is, and the halfway point it is chasing. */
+type Trail = { x: number; y: number; viaX: number; viaY: number };
+
 const Cursor = () => {
-  const cursorRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const cursor = cursorRef.current!;
-    const mousePos = { x: 0, y: 0 };
-    const cursorPos = { x: 0, y: 0 };
-    let hover = false;
-    let rafId: number;
+    const root = rootRef.current!;
+    const dot = dotRef.current!;
+    const ring = ringRef.current!;
+    const view = viewRef.current!;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches;
 
-    const onMouseMove = (e: MouseEvent) => {
-      mousePos.x = e.clientX;
-      mousePos.y = e.clientY;
+    const mouse = { x: 0, y: 0 };
+    const dotPos = { x: 0, y: 0, viaX: 0, viaY: 0 };
+    const ringPos = { x: 0, y: 0, viaX: 0, viaY: 0 };
+    let rafId = 0;
+    let last = 0;
+
+    const place = (el: HTMLElement, p: Trail) => {
+      el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
     };
-    // passive:true → browser knows this never calls preventDefault, no scroll delay
-    document.addEventListener("mousemove", onMouseMove, { passive: true });
 
-    const loop = () => {
-      if (!hover) {
-        const delay = 6;
-        cursorPos.x += (mousePos.x - cursorPos.x) / delay;
-        cursorPos.y += (mousePos.y - cursorPos.y) / delay;
-        cursor.style.transform = `translate(${cursorPos.x}px, ${cursorPos.y}px)`;
-      }
-      rafId = requestAnimationFrame(loop);
-    };
-    rafId = requestAnimationFrame(loop);
-
-    const onOver = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement).closest<HTMLElement>(
-        "[data-cursor]"
+    /** Moves `p` towards the pointer; true while it still has ground to cover. */
+    const follow = (p: Trail, lag: number, dt: number) => {
+      const k = reduce ? 1 : 1 - Math.exp(-dt / lag);
+      p.viaX += (mouse.x - p.viaX) * k;
+      p.viaY += (mouse.y - p.viaY) * k;
+      p.x += (p.viaX - p.x) * k;
+      p.y += (p.viaY - p.y) * k;
+      return (
+        Math.abs(mouse.x - p.x) + Math.abs(mouse.y - p.y) > 0.1 ||
+        Math.abs(mouse.x - p.viaX) + Math.abs(mouse.y - p.viaY) > 0.1
       );
-      if (!target) return;
-      const type = target.dataset.cursor;
+    };
 
-      if (type === "icons") {
-        const rect = target.getBoundingClientRect();
-        cursor.classList.add("cursor-icons");
-        cursor.style.transform = `translate(${rect.left}px, ${rect.top}px)`;
-        cursor.style.setProperty("--cursorH", `${rect.height}px`);
-        hover = true;
-      }
-      if (type === "disable") {
-        cursor.classList.add("cursor-disable");
-      }
-      if (type === "view") {
-        cursor.classList.add("cursor-view");
+    const frame = (now: number) => {
+      const dt = last ? Math.min(now - last, 64) : 16;
+      last = now;
+
+      const dotMoving = follow(dotPos, DOT_LAG, dt);
+      const ringMoving = follow(ringPos, RING_LAG, dt);
+      place(dot, dotPos);
+      place(ring, ringPos);
+      place(view, ringPos);
+
+      if (dotMoving || ringMoving) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        rafId = 0;
+        last = 0;
       }
     };
 
-    const onOut = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement).closest<HTMLElement>(
-        "[data-cursor]"
-      );
-      if (!target) return;
-      cursor.classList.remove("cursor-disable", "cursor-icons", "cursor-view");
-      hover = false;
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+
+      if (!root.classList.contains("is-active")) {
+        // Appear under the pointer rather than flying in from an old position.
+        const here = { x: mouse.x, y: mouse.y, viaX: mouse.x, viaY: mouse.y };
+        Object.assign(dotPos, here);
+        Object.assign(ringPos, here);
+        root.classList.add("is-active");
+      }
+      if (!rafId) rafId = requestAnimationFrame(frame);
     };
 
-    document.addEventListener("mouseover", onOver, { passive: true });
-    document.addEventListener("mouseout", onOut, { passive: true });
+    const onOver = (e: PointerEvent) => {
+      const overProject = (e.target as Element).closest('[data-cursor="view"]');
+      root.classList.toggle("is-view", Boolean(overProject));
+    };
+
+    const hide = () => root.classList.remove("is-active");
+    // Opening or closing a project page swaps what is under a still pointer.
+    const clearView = () => root.classList.remove("is-view");
+
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerover", onOver, { passive: true });
+    document.documentElement.addEventListener("mouseleave", hide);
+    window.addEventListener("hashchange", clearView);
 
     return () => {
       cancelAnimationFrame(rafId);
-      document.removeEventListener("mousemove", onMouseMove);
-      document.removeEventListener("mouseover", onOver);
-      document.removeEventListener("mouseout", onOut);
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerover", onOver);
+      document.documentElement.removeEventListener("mouseleave", hide);
+      window.removeEventListener("hashchange", clearView);
     };
   }, []);
 
   return (
-    <div className="cursor-main" ref={cursorRef}>
-      <span className="cursor-label">OPEN</span>
+    <div className="cursor" ref={rootRef} aria-hidden="true">
+      <div className="cursor-follow cursor-blend" ref={ringRef}>
+        <span className="cursor-ring" />
+      </div>
+      <div className="cursor-follow cursor-blend" ref={dotRef}>
+        <span className="cursor-dot" />
+      </div>
+      <div className="cursor-follow" ref={viewRef}>
+        <span className="cursor-view">VIEW</span>
+      </div>
     </div>
   );
 };

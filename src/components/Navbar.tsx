@@ -114,14 +114,13 @@ const Navbar = () => {
       </div>
 
       <div className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable">
+        <a href="/#" className="navbar-title">
           <span className="navbar-mark" />
           {personalInfo.name}
         </a>
         <a
           href={`mailto:${personalInfo.email}`}
           className="navbar-connect"
-          data-cursor="disable"
         >
           {personalInfo.email}
         </a>

@@ -46,7 +46,6 @@ const Contact = () => {
           <a
             href={`mailto:${personalInfo.email}`}
             className="contact-cta-btn"
-            data-cursor="disable"
           >
             <span className="contact-cta-btn-label">
               {personalInfo.email}
@@ -63,7 +62,7 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href={`mailto:${personalInfo.email}`} data-cursor="disable">
+              <a href={`mailto:${personalInfo.email}`}>
                 {personalInfo.email}
               </a>
             </p>
@@ -71,7 +70,6 @@ const Contact = () => {
             <p>
               <a
                 href={`tel:${personalInfo.phone.replace(/\s+/g, "")}`}
-                data-cursor="disable"
               >
                 {personalInfo.phone}
               </a>
@@ -86,7 +84,6 @@ const Contact = () => {
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor="disable"
                 className="contact-social"
               >
                 {social.label} <MdArrowOutward />

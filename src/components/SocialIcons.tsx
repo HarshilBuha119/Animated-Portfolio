@@ -83,7 +83,7 @@ const SocialIcons = () => {
 
   return (
     <div className="icons-section">
-      <div className="social-icons" data-cursor="icons" id="social">
+      <div className="social-icons" id="social">
         <span>
           <a href={personalInfo.github} target="_blank" aria-label="GitHub">
             <FaGithub />

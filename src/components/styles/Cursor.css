@@ -1,69 +1,91 @@
 /*
- * The cursor is positioned with `transform` (GPU-composited) rather than
- * top/left, which would trigger layout every frame. The RAF loop owns the
- * transform, so only size/opacity carry CSS transitions.
+ * Each .cursor-follow is a zero-size point moved by JS; the shape inside is
+ * centred on it. Only transform and opacity animate, so nothing here triggers
+ * layout or shifts off-centre while changing state.
  */
-.cursor-main {
-  --size: 0px;
+.cursor-follow {
   position: fixed;
-  top: calc(var(--size) / -2);
-  left: calc(var(--size) / -2);
-  width: var(--size);
-  height: var(--size);
-  border-radius: 50px;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
   pointer-events: none;
-  z-index: 99;
-  background-color: #e6c3ff;
-  box-shadow: 0px 0px 30px 0px rgb(175, 131, 255);
-  mix-blend-mode: difference;
+  /* above the project detail page (100000), below the loader */
+  z-index: 100001;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-out);
   will-change: transform;
+}
+
+.cursor.is-active .cursor-follow {
+  opacity: 1;
+}
+
+/* White that inverts whatever is behind it, so it reads on any background */
+.cursor-blend {
+  mix-blend-mode: difference;
+}
+
+.cursor-ring,
+.cursor-dot,
+.cursor-view {
+  position: absolute;
+  border-radius: 50%;
+  transition: transform 0.35s var(--ease-out), opacity 0.25s var(--ease-out);
+}
+
+.cursor-ring {
+  top: -20px;
+  left: -20px;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid #fff;
+}
+
+.cursor-dot {
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+}
+
+.cursor-view {
+  top: -46px;
+  left: -46px;
+  width: 92px;
+  height: 92px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out),
-    opacity 0.3s var(--ease-out), background-color 0.3s var(--ease-out);
-}
-
-.cursor-label {
+  background: var(--accent);
+  box-shadow: 0 0 46px -4px rgba(159, 108, 255, 0.85);
+  color: #0b080c;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 2px;
   font-weight: 600;
-  color: #0b080c;
+  letter-spacing: 2px;
   opacity: 0;
-  transform: scale(0.6);
-  transition: opacity 0.25s var(--ease-out), transform 0.35s var(--ease-spring);
-  pointer-events: none;
+  transform: scale(0);
 }
 
-.cursor-icons {
-  top: 10px;
-  left: 10px;
-  height: calc(var(--cursorH) - 20px);
-  transition: width 0.5s var(--ease-out), height 0.5s var(--ease-in-out),
-    opacity 0.3s;
+/* Project cards: the ring and dot give way to the disc */
+.cursor.is-view .cursor-view {
+  opacity: 1;
+  transform: scale(1);
+  transition-timing-function: var(--ease-spring), var(--ease-out);
 }
 
-.cursor-disable {
-  --size: 0px;
+.cursor.is-view .cursor-ring,
+.cursor.is-view .cursor-dot {
+  opacity: 0;
+  transform: scale(0);
 }
 
-@media only screen and (min-width: 600px) {
-  .cursor-main {
-    --size: 50px;
-  }
-  .cursor-disable {
-    --size: 0px;
-  }
-  /* Project cards: grow into a labelled disc */
-  .cursor-view {
-    --size: 92px;
-    mix-blend-mode: normal;
-    background-color: var(--accent);
-    box-shadow: 0 0 46px -4px rgba(159, 108, 255, 0.85);
-  }
-  .cursor-view .cursor-label {
-    opacity: 1;
-    transform: scale(1);
+/* No pointer to follow on touch screens */
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
   }
 }

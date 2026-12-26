@@ -59,7 +59,7 @@ const Landing = ({ children }: PropsWithChildren) => {
             </span>
           </div>
 
-          <a href="#about" className="landing-scroll" data-cursor="disable">
+          <a href="#about" className="landing-scroll">
             <span className="landing-scroll-track">
               <span className="landing-scroll-thumb" />
             </span>

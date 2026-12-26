@@ -85,7 +85,6 @@ const ProjectPage = ({ project, onBack }: Props) => {
       ref={rootRef}
       tabIndex={-1}
       aria-label={`${project.title} project details`}
-      data-cursor="disable"
       data-lenis-prevent
     >
       <div className="pm-topbar">
