@@ -15,7 +15,7 @@ export const personalInfo = {
   linkedin: "https://in.linkedin.com/in/harshil-buha-682630261",
   github: "https://github.com/harshilbuha119",
   twitter: "https://x.com/harshilbuha3",
-  resumeUrl: "https://drive.google.com/file/d/1Zu3dH7rf0rCP2xAgMyAmBmW7GAxAT3dD/view?usp=sharing",
+  resumeUrl: "https://www.dropbox.com/scl/fi/dslmd9k00xhqoyq0f5m3o/HARSHIL_RESUME.pdf?rlkey=15n2j71iejnrzivd4to922a6x&st=7vqttwzc&dl=0",
   about: "Software Developer with 2 years of experience shipping production Android and iOS apps in React Native and TypeScript, including a social app live on Google Play and the App Store and a 30+ game learning app at Cognitii. Hands-on with OTA updates, push notifications, deep linking, performance optimization, WebSockets, Firebase, Cloud Functions and Supabase.",
 
   /** Rotating words under the landing headline. */
