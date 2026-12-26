@@ -1,7 +1,8 @@
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
-import ProjectModal, { Project } from "./ProjectModal";
+import ProjectPage, { projectHref } from "./ProjectPage";
+import { lenis } from "./Navbar";
 import { projects } from "../data/portfolioData";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -13,7 +14,29 @@ const Work = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState<Project | null>(null);
+  // The open project lives in the URL, so detail pages can be shared and the
+  // browser's back button closes them.
+  const [hash, setHash] = useState(window.location.hash);
+  const openedFromSite = useRef(false);
+  const active = projects.find((project) => projectHref(project) === hash);
+
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const goBack = useCallback(() => {
+    if (openedFromSite.current) {
+      window.history.back();
+      return;
+    }
+    // Arrived on a shared link: there is no earlier page of ours to return to.
+    const { pathname, search } = window.location;
+    window.history.replaceState(null, "", pathname + search);
+    setHash("");
+    lenis?.scrollTo("#work", { immediate: true, force: true });
+  }, []);
 
   useGSAP(
     () => {
@@ -89,17 +112,18 @@ const Work = () => {
             </h2>
             <p className="work-hint">
               <span className="work-hint-arrow">→</span>
-              Scroll to explore · click a card for the case study
+              Scroll to explore · click a card for details
             </p>
           </div>
 
           <div className="work-flex" ref={railRef}>
             {projects.map((project, index) => (
               <div className="work-box" key={project.id}>
-                <button
+                <a
                   className="work-card"
-                  onClick={() => setActive(project)}
-                  aria-label={`Open ${project.title} case study`}
+                  href={projectHref(project)}
+                  onClick={() => (openedFromSite.current = true)}
+                  aria-label={`View ${project.title} project details`}
                   data-cursor="view"
                 >
                   <div className="work-info">
@@ -135,10 +159,10 @@ const Work = () => {
                   />
 
                   <span className="work-cta">
-                    Case study
+                    View project
                     <span className="work-cta-arrow">↗</span>
                   </span>
-                </button>
+                </a>
               </div>
             ))}
           </div>
@@ -146,7 +170,9 @@ const Work = () => {
         </div>
       </div>
 
-      <ProjectModal project={active} onClose={() => setActive(null)} />
+      {active && (
+        <ProjectPage key={active.id} project={active} onBack={goBack} />
+      )}
     </>
   );
 };

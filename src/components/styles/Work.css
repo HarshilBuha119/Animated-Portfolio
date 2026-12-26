@@ -133,6 +133,7 @@
   pointer-events: none;
 }
 .work-card:hover {
+  color: inherit;
   background: rgba(255, 255, 255, 0.022);
   border-color: var(--line);
   transform: translateY(-6px);

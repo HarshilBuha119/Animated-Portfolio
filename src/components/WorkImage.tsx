@@ -12,9 +12,8 @@ interface Props {
 /**
  * Project thumbnail.
  *
- * Renders a plain element (no anchor) because the whole card is now a
- * <button> that opens the case-study modal — an <a> inside a <button> is
- * invalid HTML and breaks keyboard activation.
+ * Renders a plain element (no anchor) because the whole card is already a link
+ * to the project page, and links cannot be nested.
  *
  * The hover video blob URL is cached in a ref so repeat hovers cost nothing.
  */
